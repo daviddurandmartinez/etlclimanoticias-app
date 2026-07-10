@@ -1,0 +1,12 @@
+beautifulsoup4
+pyodbc
+sqlalchemy
+pandas
+requests
+python-dotenv
+python-decouple
+Pillow
+xlsxwriter
+prefect
+sqlalchemy
+psycopg2-binary
