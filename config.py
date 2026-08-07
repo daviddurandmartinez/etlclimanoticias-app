@@ -10,7 +10,9 @@ def get_sql_server_config():
         return {
             "DRIVER": os.getenv("DRIVER"),
             "SERVER": os.getenv("SERVER"),
-            "USER": os.getenv("USER"),    
+            # Se usa DB_USER en lugar de USER: en Linux "USER" es una variable
+            # reservada del sistema (nombre de usuario del SO) y pisa el .env.
+            "USER": os.getenv("DB_USER"),    
             "PASSWORD": os.getenv("PASSWORD"),
             "DATABASE": os.getenv("DATABASE")
         }

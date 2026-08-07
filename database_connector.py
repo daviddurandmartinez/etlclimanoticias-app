@@ -7,15 +7,17 @@ def create_sqlalchemy_engine():
     if not SQL_SERVER_CONFIG or not all(SQL_SERVER_CONFIG.values()):
         return None
     
-    driver_name = SQL_SERVER_CONFIG["DRIVER"].strip('{}')
+    driver_name = urllib.parse.quote_plus(SQL_SERVER_CONFIG["DRIVER"].strip('{}'))
     username = SQL_SERVER_CONFIG["USER"]
     server = SQL_SERVER_CONFIG["SERVER"]
     database = SQL_SERVER_CONFIG["DATABASE"]
     password = urllib.parse.quote_plus(SQL_SERVER_CONFIG["PASSWORD"])
     
+    # Encrypt=yes es obligatorio en ODBC Driver 18 y compatible con Driver 17.
+    # TrustServerCertificate=yes evita errores de TLS con certificados autofirmados.
     conn_str = (
         f'mssql+pyodbc://{username}:{password}@{server}/{database}?'
-        f'driver={driver_name}&TrustServerCertificate=yes'
+        f'driver={driver_name}&Encrypt=yes&TrustServerCertificate=yes'
     )
     
     try:
